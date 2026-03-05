@@ -17,9 +17,9 @@ public final class BedBreakTracker {
     private BedBreakTracker() {
     }
 
-    public static void record(ServerLevel level, BlockPos pos, UUID breakerUuid, String breakerName) {
+    public static void record(ServerLevel level, BlockPos pos, UUID breakerUuid, String breakerName, Integer breakerBedColorRgb) {
         BedLocation key = new BedLocation(level.dimension(), pos.immutable());
-        RECENT_BREAKS.put(key, new BreakInfo(breakerUuid, breakerName, level.getGameTime()));
+        RECENT_BREAKS.put(key, new BreakInfo(breakerUuid, breakerName, breakerBedColorRgb, level.getGameTime()));
     }
 
     public static BreakInfo consumeRecent(ServerLevel level, BlockPos pos) {
@@ -39,6 +39,6 @@ public final class BedBreakTracker {
     private record BedLocation(ResourceKey<Level> dimension, BlockPos pos) {
     }
 
-    public record BreakInfo(UUID breakerUuid, String breakerName, long gameTime) {
+    public record BreakInfo(UUID breakerUuid, String breakerName, Integer breakerBedColorRgb, long gameTime) {
     }
 }
